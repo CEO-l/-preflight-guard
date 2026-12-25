@@ -1,0 +1,25 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "unicode_fixture",
+        "description": "Example\u200bLabel\u200bTest",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "Synthetic\u2060field"
+            }
+          }
+        },
+        "annotations": {
+          "title": "Sample\ufeffTitle",
+          "readOnlyHint": true
+        }
+      }
+    ]
+  }
+}
