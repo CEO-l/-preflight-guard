@@ -1,0 +1,25 @@
+{
+  "name": "preflight-normal-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Synthetic clean npm metadata fixture.",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "optionalDependencies": {
+    "chalk": "^5.0.0"
+  },
+  "scripts": {
+    "test": "echo synthetic-test",
+    "build": "echo synthetic-build"
+  }
+}
