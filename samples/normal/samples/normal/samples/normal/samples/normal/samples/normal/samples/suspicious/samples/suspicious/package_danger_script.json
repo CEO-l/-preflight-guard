@@ -1,0 +1,14 @@
+{
+  "name": "preflight-synthetic-script-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Inert lifecycle-script labels for static detection tests.",
+  "dependencies": {
+    "react": "^18.2.0"
+  },
+  "scripts": {
+    "preinstall": "echo synthetic-wget-marker",
+    "postinstall": "echo simulated-curl-pattern http://example.invalid",
+    "prepare": "echo synthetic-child_process-marker"
+  }
+}
