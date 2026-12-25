@@ -1,7 +1,0 @@
-# Synthetic typo detection fixture.
-# These names are intentionally misspelled.
-# This file is not intended for installation.
-
-reqeusts==0.0.0
-numpyy>=0.0.0
-pandsa==0.0.0
