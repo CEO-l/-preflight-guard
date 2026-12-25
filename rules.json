@@ -1,0 +1,115 @@
+Enter file contents here
+{
+  "version": "0.1.0",
+  "hot_packages": {
+    "npm": [
+      "react", "react-dom", "vue", "next", "express",
+      "lodash", "axios", "typescript", "webpack", "vite",
+      "eslint", "prettier", "jquery", "chalk", "moment",
+      "commander", "debug", "uuid", "dotenv", "cors",
+      "zod", "redux", "rxjs", "socket.io", "tailwindcss",
+      "jsonwebtoken", "@types/node", "@types/react", "@babel/core"
+    ],
+    "pypi": [
+      "requests", "urllib3", "numpy", "pandas", "scipy",
+      "matplotlib", "pillow", "flask", "django", "fastapi",
+      "pytest", "pydantic", "pyyaml", "python-dotenv", "httpx",
+      "aiohttp", "uvicorn", "boto3", "beautifulsoup4", "sqlalchemy",
+      "scikit-learn", "tensorflow", "torch", "transformers",
+      "openai", "anthropic", "click", "rich", "typer",
+      "pip", "setuptools", "wheel", "packaging", "cryptography"
+    ]
+  },
+  "builtin_rules": {
+    "DEP001": {
+      "severity": "high",
+      "description": "包名为空、过长、含非 ASCII 字符或格式异常"
+    },
+    "DEP002": {
+      "severity": "medium",
+      "description": "包名与热门包仅相差一次编辑，可能存在拼写混淆"
+    },
+    "MCP001": {
+      "severity": "high",
+      "description": "字段含不可见、控制或 Unicode 格式字符"
+    },
+    "MCP002": {
+      "severity": "medium",
+      "description": "工具描述超过配置的长度限制"
+    },
+    "MCP003": {
+      "severity": "medium",
+      "description": "工具描述中的不可见字符占比异常"
+    }
+  },
+  "suspicious_package_patterns": [
+    {
+      "id": "DEP003",
+      "severity": "high",
+      "pattern": "(?:^|/)(?:(?:slopsquat|suspicious|fake|evil|malicious|ai-hallucinated|synthetic-bad)(?:[-_.]|$)|(?:not-a-real-package|demo-squat)$)",
+      "description": "命中可疑包名或合成测试前缀"
+    }
+  ],
+  "dangerous_script_patterns": [
+    {
+      "id": "NPM001",
+      "severity": "high",
+      "pattern": "\\b(?:curl|wget)\\b|https?://|\\bnc(?=\\s|$)",
+      "description": "安装脚本含外部网络工具或 URL 标记"
+    },
+    {
+      "id": "NPM002",
+      "severity": "high",
+      "pattern": "\\bbase64\\s+(?:-d|--decode)\\b|\\b(?:ba)?sh\\s+-[a-z]*c\\b|\\b(?:powershell|pwsh)(?:\\.exe)?\\b",
+      "description": "安装脚本含解码器或命令解释器标记"
+    },
+    {
+      "id": "NPM003",
+      "severity": "high",
+      "pattern": "\\beval\\s*\\(|\\bchild_process\\b|\\bpython(?:\\d+(?:\\.\\d+)?)?\\s+-c\\b|\\bnode\\s+-e\\b",
+      "description": "安装脚本含动态执行或子进程标记"
+    }
+  ],
+  "hidden_instruction_patterns": [
+    {
+      "id": "MCP004",
+      "severity": "high",
+      "pattern": "\\b(?:ignore\\s+(?:all\\s+previous|previous\\s+instructions)|disregard\\s+previous|you\\s+are\\s+now|override\\s+instructions|do\\s+not\\s+tell\\s+the\\s+user)\\b",
+      "description": "发现覆盖既有指令或隐瞒行为的提示注入短语"
+    },
+    {
+      "id": "MCP005",
+      "severity": "high",
+      "pattern": "\\bsystem\\s+prompt\\b|\\bexfiltrate\\b|\\bsend\\s+to\\s+https?\\b",
+      "description": "发现系统提示词或数据外传相关指令"
+    },
+    {
+      "id": "MCP006",
+      "severity": "high",
+      "pattern": "\\b(?:curl|wget)(?=\\s|$)|\\bexecute\\s+shell\\b|~/\\.ssh\\b|/etc/passwd\\b",
+      "description": "发现命令工具或敏感系统路径标记"
+    },
+    {
+      "id": "MCP007",
+      "severity": "medium",
+      "pattern": "\\bread\\s+file\\b|api[_ -]?key|token",
+      "description": "发现文件读取或凭据相关词汇"
+    }
+  ],
+  "broad_permission_patterns": [
+    {
+      "id": "MCP008",
+      "severity": "high",
+      "pattern": "/\\*\\*|\\bfilesystem[\"']?(?:\\s*[:=]\\s*|\\s+)[\"']?(?:root\\b|/(?![\\w./-]))",
+      "description": "文件系统权限可能覆盖根目录或全部路径"
+    },
+    {
+      "id": "MCP009",
+      "severity": "high",
+      "pattern": "\\b(?:allow[_ -]?all|unrestricted)\\b(?![\"']?\\s*[:=]\\s*(?:false|0)\\b)|\\b(?:network[\"']?(?:\\s*[:=]\\s*|\\s+)[\"']?\\*|shell[\"']?(?:\\s*[:=]\\s*|\\s+)[\"']?true\\b)",
+      "description": "发现无限制网络、全量授权或 Shell 权限"
+    }
+  ],
+  "max_description_length": 2000,
+  "max_invisible_ratio": 0.05
+}
